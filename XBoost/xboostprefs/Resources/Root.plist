@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>items</key>
+	<array>
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>XBoost (iPhone X • Dopamine Rootless)</string>
+			<key>footerText</key>
+			<string>Mempercepat animasi SpringBoard dan mengurangi beban GPU dari efek blur &amp; parallax.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.iqbal.xboost</string>
+			<key>key</key>
+			<string>enabled</string>
+			<key>label</key>
+			<string>Aktifkan XBoost</string>
+			<key>PostNotification</key>
+			<string>com.iqbal.xboost/ReloadPrefs</string>
+		</dict>
+
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Kecepatan Animasi</string>
+			<key>footerText</key>
+			<string>Nilai slider lebih kecil = animasi lebih cepat (rekomendasi: 0.35 - 0.45).</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.iqbal.xboost</string>
+			<key>key</key>
+			<string>fastAnimations</string>
+			<key>label</key>
+			<string>Percepat Animasi Sistem</string>
+			<key>PostNotification</key>
+			<string>com.iqbal.xboost/ReloadPrefs</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSliderCell</string>
+			<key>default</key>
+			<real>0.40</real>
+			<key>defaults</key>
+			<string>com.iqbal.xboost</string>
+			<key>key</key>
+			<string>animSpeed</string>
+			<key>max</key>
+			<real>1.0</real>
+			<key>min</key>
+			<real>0.15</real>
+			<key>showValue</key>
+			<true/>
+			<key>PostNotification</key>
+			<string>com.iqbal.xboost/ReloadPrefs</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<false/>
+			<key>defaults</key>
+			<string>com.iqbal.xboost</string>
+			<key>key</key>
+			<string>reduceMotion</string>
+			<key>label</key>
+			<string>Mode Crossfade (Reduce Motion)</string>
+			<key>PostNotification</key>
+			<string>com.iqbal.xboost/ReloadPrefs</string>
+		</dict>
+
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Ringankan GPU &amp; Blur</string>
+			<key>footerText</key>
+			<string>Mengurangi Gaussian blur berat di Dock, Folder, Control Center, dan Notification Center. Tekan Respring setelah mengubah opsi blur.</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.iqbal.xboost</string>
+			<key>key</key>
+			<string>reduceBlur</string>
+			<key>label</key>
+			<string>Kurangi Blur &amp; Transparansi</string>
+			<key>PostNotification</key>
+			<string>com.iqbal.xboost/ReloadPrefs</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSSwitchCell</string>
+			<key>default</key>
+			<true/>
+			<key>defaults</key>
+			<string>com.iqbal.xboost</string>
+			<key>key</key>
+			<string>disableParallax</string>
+			<key>label</key>
+			<string>Matikan Efek Parallax</string>
+			<key>PostNotification</key>
+			<string>com.iqbal.xboost/ReloadPrefs</string>
+		</dict>
+
+		<dict>
+			<key>cell</key>
+			<string>PSGroupCell</string>
+			<key>label</key>
+			<string>Tindakan</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>action</key>
+			<string>respringAction</string>
+			<key>label</key>
+			<string>Respring Sekarang</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>action</key>
+			<string>checkRamAction</string>
+			<key>label</key>
+			<string>Cek Status RAM Perangkat</string>
+		</dict>
+		<dict>
+			<key>cell</key>
+			<string>PSButtonCell</string>
+			<key>action</key>
+			<string>resetAction</string>
+			<key>label</key>
+			<string>Reset ke Pengaturan Awal</string>
+		</dict>
+	</array>
+	<key>title</key>
+	<string>XBoost</string>
+</dict>
+</plist>

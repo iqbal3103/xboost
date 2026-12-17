@@ -1,0 +1,9 @@
+Package: com.iqbal.xboost
+Name: XBoost
+Version: 1.0.0
+Architecture: iphoneos-arm
+Description: Percepat animasi sistem dan kurangi beban blur GPU untuk iPhone X (iOS 15/16 Rootless / Dopamine).
+Maintainer: Iqbal
+Author: Iqbal
+Section: Tweaks
+Depends: mobilesubstrate (>= 0.9.5000), preferenceloader

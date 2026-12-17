@@ -13,18 +13,30 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Setup Theos, Linux iOS Toolchain, ldid, and iOS 16.5 SDK
+      - name: Install apt dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y build-essential fakeroot rsync curl perl zip git libxml2 libtinfo6 xz-utils dpkg
-          git clone --recursive --depth 1 https://github.com/theos/theos.git "$HOME/theos"
-          mkdir -p "$HOME/theos/toolchain" "$HOME/theos/sdks"
+          sudo apt-get install -y build-essential fakeroot rsync curl perl zip git libxml2 xz-utils dpkg
+          sudo apt-get install -y libtinfo6 || sudo apt-get install -y libtinfo5 || true
+
+      - name: Clone Theos
+        run: |
+          git clone --recursive https://github.com/theos/theos.git "$HOME/theos"
+
+      - name: Download Linux iOS Toolchain and ldid
+        run: |
+          mkdir -p "$HOME/theos/toolchain"
           curl -fsSL https://github.com/L1ghtmann/llvm-project/releases/latest/download/iOSToolchain-x86_64.tar.xz | tar -xJ -C "$HOME/theos/toolchain/"
-          curl -fsSL https://github.com/theos/sdks/releases/download/master-146e41f/iPhoneOS16.5.sdk.tar.xz | tar -xJ -C "$HOME/theos/sdks/"
           if ! command -v ldid >/dev/null 2>&1 && [ ! -x "$HOME/theos/toolchain/linux/iphone/bin/ldid" ]; then
             sudo curl -fsSL https://github.com/ProcursusTeam/ldid/releases/download/v2.1.5-procursus8/ldid_linux_x86_64 -o /usr/local/bin/ldid
             sudo chmod +x /usr/local/bin/ldid
           fi
+          ls -la "$HOME/theos/toolchain/linux/iphone/bin"
+
+      - name: Download iOS 16.5 SDK
+        run: |
+          mkdir -p "$HOME/theos/sdks"
+          curl -fsSL https://github.com/theos/sdks/releases/download/master-146e41f/iPhoneOS16.5.sdk.tar.xz | tar -xJ -C "$HOME/theos/sdks/"
           ls -la "$HOME/theos/sdks"
 
       - name: Build rootless .deb package

@@ -44,6 +44,7 @@ jobs:
           make clean
           make package FINALPACKAGE=1
           ls -la packages/
+          dpkg-deb -c packages/*.deb
 
       - name: Upload .deb artifact
         uses: actions/upload-artifact@v4

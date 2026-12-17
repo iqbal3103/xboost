@@ -1,0 +1,41 @@
+name: Build XBoost Rootless DEB
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install build dependencies (ldid, dpkg, xz)
+        run: |
+          brew update
+          brew install ldid dpkg xz
+
+      - name: Setup Theos and iOS SDKs
+        run: |
+          git clone --recursive --depth 1 https://github.com/theos/theos.git "$HOME/theos"
+          curl -sL https://github.com/theos/sdks/archive/refs/heads/master.tar.gz -o /tmp/sdks.tar.gz
+          tar -xzf /tmp/sdks.tar.gz -C /tmp
+          cp -R /tmp/sdks-master/*.sdk "$HOME/theos/sdks/"
+          rm -rf /tmp/sdks.tar.gz /tmp/sdks-master
+          ls -la "$HOME/theos/sdks"
+
+      - name: Build rootless .deb package
+        run: |
+          export THEOS="$HOME/theos"
+          make clean
+          make package FINALPACKAGE=1
+          ls -la packages/
+
+      - name: Upload .deb artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: XBoost-rootless-deb
+          path: packages/*.deb
